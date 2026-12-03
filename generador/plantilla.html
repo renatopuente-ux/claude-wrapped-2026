@@ -40,6 +40,9 @@ ol,ul{list-style:none}
 #cab span{display:flex;align-items:center;gap:1.8cqw}
 #cab .burst{position:static;width:4.6cqw;height:4.6cqw;background:var(--ui)}
 #info{width:8cqw;height:8cqw;border-radius:50%;display:grid;place-items:center;font:800 3.8cqw/1 WT;border:.45cqw solid var(--ui);color:var(--ui);background:var(--bgact,#111);text-transform:none;letter-spacing:0}
+#son{width:8cqw;height:8cqw;border-radius:50%;display:grid;place-items:center;border:.45cqw solid var(--ui);color:var(--ui);background:var(--bgact,#111)}
+#son svg{width:4.5cqw;height:4.5cqw}
+#marco:not(.mudo) #son .ic-off,#marco.mudo #son .ic-on{display:none}
 #rep{position:absolute;left:4cqw;right:4cqw;bottom:4cqw;height:13.4cqw;border-radius:4.2cqw;background:rgba(17,17,17,.94);color:#fff;display:flex;align-items:center;padding:0 2cqw 0 2.4cqw;gap:2.8cqw;z-index:6}
 #marco[data-ui=oscuro] #rep{background:rgba(255,255,255,.15);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 #tapa{flex:none;width:8.8cqw;height:8.8cqw;border-radius:1.8cqw;background:var(--bgact,#111);display:grid;place-items:center;box-shadow:inset 0 0 0 .3cqw rgba(255,255,255,.25)}
@@ -235,6 +238,7 @@ ol,ul{list-style:none}
 </style>
 </head>
 <body>
+<audio id="musica" src="musica.mp3" loop preload="none"></audio>
 <div id="escena">
   <div id="halo"></div>
   <button class="fl" id="fl-ant" aria-label="Tarjeta anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -242,7 +246,7 @@ ol,ul{list-style:none}
 
   <main id="marco" data-ui="oscuro" aria-roledescription="carrusel" aria-label="Claude Wrapped 2026">
     <div id="barras" aria-hidden="true"></div>
-    <div id="cab"><span><i class="burst" data-p="8" data-r=".42"></i>Claude Wrapped · 2026</span><button id="info" aria-label="Letra chica: de dónde salen los datos">i</button></div>
+    <div id="cab"><span><i class="burst" data-p="8" data-r=".42"></i>Claude Wrapped · 2026</span><span><button id="son" aria-label="Silenciar o activar la música"><svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.3a8 8 0 0 1 0 11.4"/></svg><svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button id="info" aria-label="Letra chica: de dónde salen los datos">i</button></span></div>
 
     <!-- 1 -->
     <section class="c" id="c1" data-ui="oscuro" data-t="Intro" style="--bg:#111;--fg:#F3EBDD">
@@ -256,7 +260,7 @@ ol,ul{list-style:none}
           <span class="l"><span class="fit we" data-max="52">2026</span></span>
         </h1>
         <p class="p a">Todo lo que hicimos juntos este año, contado en 17 tarjetas.</p>
-        <p class="toca a"><i></i>Toca para seguir</p>
+        <p class="toca a"><i></i>Toca para empezar · con música</p>
       </div>
     </section>
 
@@ -527,6 +531,7 @@ ol,ul{list-style:none}
         <li>Todo sale de lo que quedó <b>registrado en esta PC</b>: mi bitácora de trabajo (desde el 4 de mayo), el historial de tus mensajes en Claude Code (desde el 30 de marzo) y las notas de memoria de cada proyecto.</li>
         <li>«Menciones» son las anotaciones de la bitácora que nombran ese tema; una misma anotación puede contar para varios.</li>
         <li>Corte de datos: 3 de diciembre de 2026.</li>
+        <li>La música de fondo se generó con ElevenLabs.</li>
         <li>Es un homenaje al formato de los resúmenes de fin de año. No es un producto de Spotify ni tiene relación con Spotify.</li>
       </ul>
     </div>
@@ -586,6 +591,22 @@ function ajustar(){
 /* ---- navegación ---- */
 const barras=$('#barras'); barras.innerHTML='<i><b></b></i>'.repeat(N);
 const bs=$$('b',barras); $('#ptot').textContent=dos(N);
+/* ---- música: suena desde el primer toque (los navegadores no dejan antes) ---- */
+const audio=$('#musica'), SINAUDIO=FIN||Q.has('pausa'), VOL=.8;
+let empezo=false, sonido=true, rampa=0;
+function subir(){
+  cancelAnimationFrame(rampa); const t0=performance.now();
+  (function paso(a){const k=Math.min(1,Math.max(0,(a-t0)/1200)); audio.volume=VOL*k; if(k<1) rampa=requestAnimationFrame(paso);})(t0);
+}
+function musica(){
+  marco.classList.toggle('mudo',!sonido);
+  const debe=!SINAUDIO&&empezo&&sonido&&!pausa&&!document.hidden;
+  if(debe){ if(audio.paused){ audio.volume=0; const p=audio.play(); if(p) p.then(subir).catch(()=>{}); } }
+  else { cancelAnimationFrame(rampa); audio.pause(); }
+}
+const arrancar=()=>{ if(!empezo){ empezo=true; musica(); } };
+addEventListener('click',arrancar,true); addEventListener('keydown',arrancar,true);
+document.addEventListener('visibilitychange',()=>musica());
 let i=-1, t=0, pausa=Q.has('pausa')||Q.has('prueba'), sosten=false, supr=false, ult=performance.now();
 function contar(s){
   $$('[data-n]',s).forEach(el=>{
@@ -606,10 +627,10 @@ function ir(n){
   $('#pn').textContent=dos(i+1); $('#pt').textContent=s.dataset.t;
   contar(s);
 }
-function pausar(v){pausa=v; marco.classList.toggle('pausado',pausa&&!Q.has('foto'));}
+function pausar(v){pausa=v; marco.classList.toggle('pausado',pausa&&!Q.has('foto')); musica();}
 function tic(a){
   const dt=Math.min(100,a-ult); ult=a;
-  if(!pausa&&!sosten&&!$('#notas').classList.contains('ver')&&!document.hidden){
+  if(!pausa&&!sosten&&!$('#notas').classList.contains('ver')&&!document.hidden&&(empezo||i>0||SINAUDIO)){
     t+=dt; if(t>=DUR){ if(i<N-1) ir(i+1); else t=DUR; }
   }
   if(i>=0) bs[i].style.width=Math.min(100,t/DUR*100)+'%';
@@ -628,6 +649,7 @@ const soltar=()=>{clearTimeout(tm); if(sosten){sosten=false;supr=true;setTimeout
 $('#ant').onclick=$('#fl-ant').onclick=()=>ir(i-1);
 $('#sig').onclick=$('#fl-sig').onclick=()=>ir(i+1);
 $('#pp').onclick=()=>pausar(!pausa);
+$('#son').onclick=()=>{sonido=!sonido; musica();};
 $('#otra').onclick=()=>{pausar(false);ir(0);};
 const notas=v=>$('#notas').classList.toggle('ver',v);
 $('#info').onclick=$('#chica').onclick=()=>notas(true);
