@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Claude Wrapped 2026</title>
+<style>
+@font-face{font-family:WA;src:url(data:font/ttf;base64,{{ancha}}) format("{{formato}}");font-weight:900;font-display:block}
+@font-face{font-family:WE;src:url(data:font/ttf;base64,{{estrecha}}) format("{{formato}}");font-weight:800;font-display:block}
+@font-face{font-family:WT;src:url(data:font/ttf;base64,{{texto}}) format("{{formato}}");font-weight:500;font-display:block}
+@font-face{font-family:WT;src:url(data:font/ttf;base64,{{textob}}) format("{{formato}}");font-weight:800;font-display:block}
+:root{--negro:#111;--crema:#F3EBDD;--verde:#1ED760;--rosa:#FF4FA8;--naranja:#FF5A1F;--amarillo:#FFE033;--lila:#B9A2FF;--azul:#2B3BFF;--violeta:#4A1FCF;--terra:#D97757;--bosque:#0A3D2A}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0c0c0c;overflow:hidden}
+body{font-family:WT,system-ui,sans-serif;font-weight:500;color:#fff;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ol,ul{list-style:none}
+#escena{position:fixed;inset:0;display:grid;place-items:center;--mh:100dvh;--mw:min(100vw,calc(100dvh*9/16))}
+#halo{position:absolute;inset:0;background:radial-gradient(55% 60% at 50% 50%,var(--bgact,#111) 0,transparent 72%);opacity:.38;pointer-events:none}
+#marco{position:relative;width:var(--mw);height:var(--mh);container-type:size;overflow:hidden;background:#111;user-select:none;-webkit-user-select:none;touch-action:manipulation;--ui:#fff;--ui2:rgba(255,255,255,.3)}
+#marco[data-ui=claro]{--ui:#111;--ui2:rgba(17,17,17,.24)}
+.fl{display:none}
+@media (min-width:700px) and (min-height:560px){
+  #escena{--mh:calc(100dvh - 48px);--mw:calc((100dvh - 48px)*9/16)}
+  #marco{border-radius:28px;box-shadow:0 30px 90px rgba(0,0,0,.55)}
+  .fl{display:grid;place-items:center;position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff}
+  .fl:hover{background:rgba(255,255,255,.2)}
+  .fl svg{width:22px;height:22px}
+  #fl-ant{left:calc(50% - var(--mw)/2 - 76px)}
+  #fl-sig{left:calc(50% + var(--mw)/2 + 24px)}
+}
+
+/* ---------- interfaz ---------- */
+#barras{position:absolute;top:3.4cqw;left:4cqw;right:4cqw;display:flex;gap:.9cqw;z-index:6}
+#barras i{flex:1;height:.9cqw;border-radius:1cqw;background:var(--ui2);overflow:hidden}
+#barras b{display:block;height:100%;width:0;background:var(--ui);border-radius:1cqw}
+#cab{position:absolute;top:6.2cqw;left:4.6cqw;right:3.4cqw;display:flex;justify-content:space-between;align-items:center;z-index:6;color:var(--ui);font:800 3.3cqw/1 WT;letter-spacing:.09em;text-transform:uppercase}
+#cab span{display:flex;align-items:center;gap:1.8cqw}
+#cab .burst{position:static;width:4.6cqw;height:4.6cqw;background:var(--ui)}
+#info{width:8cqw;height:8cqw;border-radius:50%;display:grid;place-items:center;font:800 3.8cqw/1 WT;border:.45cqw solid var(--ui);color:var(--ui);background:var(--bgact,#111);text-transform:none;letter-spacing:0}
+#rep{position:absolute;left:4cqw;right:4cqw;bottom:4cqw;height:13.4cqw;border-radius:4.2cqw;background:rgba(17,17,17,.94);color:#fff;display:flex;align-items:center;padding:0 2cqw 0 2.4cqw;gap:2.8cqw;z-index:6}
+#marco[data-ui=oscuro] #rep{background:rgba(255,255,255,.15);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#tapa{flex:none;width:8.8cqw;height:8.8cqw;border-radius:1.8cqw;background:var(--bgact,#111);display:grid;place-items:center;box-shadow:inset 0 0 0 .3cqw rgba(255,255,255,.25)}
+#tapa .burst{position:static;width:5.6cqw;height:5.6cqw;background:var(--fgact,#fff)}
+#pista{flex:1;min-width:0;display:flex;flex-direction:column;gap:1cqw}
+#pista small{font:500 2.9cqw/1 WT;opacity:.7;letter-spacing:.04em}
+#pista strong{font:800 3.9cqw/1.05 WT;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ctl{display:flex;align-items:center;gap:.4cqw}
+#ctl button{width:10.4cqw;height:10.4cqw;display:grid;place-items:center;border-radius:50%}
+#ctl svg{width:5.2cqw;height:5.2cqw;fill:currentColor}
+#pp{background:#fff;color:#111}
+#pp svg{width:4.6cqw;height:4.6cqw}
+#marco:not(.pausado) #pp .ic-play,#marco.pausado #pp .ic-pausa{display:none}
+
+/* ---------- tarjetas ---------- */
+.c{position:absolute;inset:0;background:var(--bg);color:var(--fg);visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s;overflow:hidden}
+.c.on{visibility:visible;opacity:1;transition:opacity .3s;z-index:1}
+.c::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;opacity:.55;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.deco{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.deco>*{position:absolute}
+.in{position:absolute;inset:16.5cqw 7cqw 21cqw;display:flex;flex-direction:column;gap:4cqw;z-index:2}
+.grow{flex:1;min-height:0}
+.k{font:800 7.4cqw/1 WE;text-transform:uppercase;letter-spacing:.015em}
+.h{font:900 8.2cqw/1 WA;letter-spacing:-.015em}
+.p{font:500 4.3cqw/1.32 WT}
+.p b,.nota b{font-weight:800}
+.nota{font:500 3.3cqw/1.36 WT;opacity:.8}
+.l{display:block;width:100%}
+.fit{display:inline-block;white-space:nowrap;font-family:WA;font-weight:900;line-height:.86;letter-spacing:-.02em;font-size:16cqw}
+.fit.we{font-family:WE;font-weight:800;letter-spacing:0;line-height:.8}
+.chips{display:flex;flex-wrap:wrap;gap:2cqw}
+.chip{font:800 3.6cqw/1 WT;padding:2.2cqw 3.2cqw;border-radius:10cqw;border:.5cqw solid var(--fg);white-space:nowrap}
+.chip.lleno{background:var(--fg);color:var(--bg)}
+.burst{display:block;background:var(--fg)}
+.circ{border-radius:50%}
+.anillos{border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 5.4cqw,var(--an,rgba(0,0,0,.13)) 5.4cqw 6.2cqw)}
+.gira{animation:gira 60s linear infinite}
+.gira.r{animation-direction:reverse}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes sube{from{opacity:0;transform:translateY(7cqw)}to{opacity:1;transform:none}}
+@keyframes crece-v{from{transform:scaleY(0)}to{transform:none}}
+@keyframes crece-h{from{transform:scaleX(0)}to{transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.6) rotate(var(--r,0deg))}to{opacity:1;transform:rotate(var(--r,0deg))}}
+.c.on .a{animation:sube .7s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--i,0)*120ms + 120ms)}
+.c.on .pop{animation:pop .55s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i,0)*90ms + 250ms)}
+
+/* barras verticales y horizontales */
+.bvs{display:flex;align-items:flex-end;gap:1.6cqw;width:100%}
+.bv{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1.2cqw}
+.bv .v{font:800 4.2cqw/1 WE;white-space:nowrap}
+.bv i{display:block;width:100%;height:calc((100% - var(--res,12cqw))*var(--f));min-height:.7cqw;background:var(--col,currentColor);border-radius:1.4cqw 1.4cqw 0 0;transform-origin:bottom}
+.bv em{font:800 4.2cqw/1 WE;font-style:normal;white-space:nowrap}
+.bv.vacio i{height:calc((100% - var(--res,12cqw))*.16);background:repeating-linear-gradient(135deg,var(--col,currentColor) 0 .5cqw,transparent .5cqw 1.6cqw);opacity:.5}
+.c.on .bv i{animation:crece-v .8s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--j,0)*55ms + 450ms)}
+.bhs{display:flex;flex-direction:column;gap:2cqw}
+.bh .et{display:flex;justify-content:space-between;align-items:baseline;gap:2cqw;margin-bottom:1.2cqw}
+.bh .et span{font:800 4.4cqw/1 WT}
+.bh .et span small{font:500 3.3cqw/1 WT;opacity:.8}
+.bh .et b{font:800 6cqw/1 WE;white-space:nowrap}
+.bh .riel{height:2.8cqw;border-radius:2cqw;background:var(--riel,rgba(17,17,17,.16))}
+.bh .riel i{display:block;height:100%;width:max(2.8cqw,calc(var(--f)*100%));border-radius:2cqw;background:var(--col,var(--fg));transform-origin:left}
+.c.on .bh .riel i{animation:crece-h .9s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--j,0)*90ms + 450ms)}
+.rej{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw}
+.tile{background:var(--tb,#111);color:var(--tf,var(--crema));border-radius:4cqw;padding:3.4cqw 3.6cqw;display:flex;flex-direction:column;gap:1.2cqw;min-width:0}
+.tile b{font:800 11cqw/.9 WE;white-space:nowrap}
+.tile span{font:500 3.35cqw/1.25 WT}
+
+/* 1 portada */
+#c1 .b1{width:124cqw;height:124cqw;top:-34cqw;right:-52cqw;background:var(--terra)}
+#c1 .b2{width:19cqw;height:19cqw;top:19cqw;left:-6cqw;background:var(--verde)}
+#c1 .h1{display:flex;flex-direction:column;gap:1.4cqw}
+#c1 .toca{font:800 3.5cqw/1 WT;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:2cqw;animation:late 1.6s ease-in-out infinite}
+#c1 .toca i{width:2.4cqw;height:2.4cqw;border-radius:50%;background:var(--verde)}
+@keyframes late{50%{opacity:.45}}
+/* 2 hola */
+#c2 .an{width:170cqw;height:170cqw;left:-22cqw;top:34cqw}
+#c2 .globo{position:relative;background:#111;color:var(--verde);border-radius:9cqw;padding:7cqw 7cqw 9cqw;align-self:flex-start;width:78cqw}
+#c2 .globo::after{content:"";position:absolute;left:10cqw;bottom:-6.8cqw;width:11cqw;height:7cqw;background:#111;clip-path:polygon(0 0,100% 0,18% 100%)}
+#c2 .p{margin-top:5cqw}
+/* 3 mensajes */
+#c3 .d1{width:34cqw;height:34cqw;top:14cqw;right:-9cqw;background:var(--rosa)}
+#c3 .d2{width:120cqw;height:120cqw;right:-62cqw;bottom:-44cqw;--an:rgba(255,255,255,.16)}
+#c3 .am{color:var(--amarillo)}
+/* 4 top */
+#c4 .d1{width:46cqw;height:46cqw;top:-14cqw;right:-14cqw;background:var(--rosa)}
+#c4 .top{display:flex;flex-direction:column}
+#c4 .uno{background:#111;color:var(--crema);border-radius:5cqw;padding:4.4cqw 5cqw;display:grid;grid-template-columns:auto 1fr;gap:4cqw;align-items:center;margin-bottom:1.6cqw}
+#c4 .uno .pos{font:800 26cqw/.8 WE;color:var(--verde)}
+#c4 .uno .nom{font:900 6.5cqw/1 WA;letter-spacing:-.02em;display:block}
+#c4 .uno .val{font:800 5.4cqw/1 WE;color:var(--verde);display:block;margin-top:2cqw;text-transform:uppercase}
+#c4 .fila{display:grid;grid-template-columns:9cqw 1fr auto;gap:2cqw;align-items:baseline;padding:3cqw 1cqw;border-bottom:.5cqw solid #111}
+#c4 .fila .pos{font:800 9cqw/.9 WE}
+#c4 .fila .nom{font:800 4.8cqw/1.05 WT}
+#c4 .fila .val{font:800 6.4cqw/.9 WE}
+/* 5 n.º 1 */
+#c5 .d1{width:150cqw;height:150cqw;top:-70cqw;right:-70cqw;--an:rgba(17,17,17,.14)}
+#c5 .tile b{color:var(--naranja)}
+/* 6 meses */
+#c6 .bvs{height:66cqw}
+#c6 .bv{--col:var(--crema)}
+#c6 .bv.top1{--col:var(--verde);color:var(--verde)}
+#c6 .bv.top2{--col:var(--rosa);color:var(--rosa)}
+#c6 .bv em{color:var(--crema)}
+#c6 .verde{color:var(--verde)} #c6 .rosa{color:var(--rosa)}
+/* 7 día más largo */
+#c7 .luna{width:38cqw;height:38cqw;top:13cqw;right:-4cqw;border-radius:50%;background:radial-gradient(circle 19cqw at 20% 36%,var(--violeta) 98.5%,var(--amarillo) 100%)}
+#c7 .e{background:var(--amarillo)}
+#c7 .e1{width:7cqw;height:7cqw;top:38cqw;right:50cqw} #c7 .e2{width:4.4cqw;height:4.4cqw;top:58cqw;right:14cqw} #c7 .e3{width:3.4cqw;height:3.4cqw;top:50cqw;right:70cqw}
+#c7 .am{color:var(--amarillo)}
+#c7 .horas{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:3cqw;font:800 13cqw/.9 WE}
+#c7 .horas i{height:.9cqw;border-radius:1cqw;background:linear-gradient(90deg,var(--amarillo),var(--rosa));position:relative}
+#c7 .horas i::after{content:"";position:absolute;right:-.4cqw;top:50%;width:3.2cqw;height:3.2cqw;margin-top:-1.6cqw;border-radius:50%;background:var(--rosa)}
+#c7 .cita{background:var(--crema);color:#111;border-radius:6cqw 6cqw 6cqw 1.4cqw;padding:4.2cqw 5cqw;font:800 5.1cqw/1.18 WT;align-self:flex-start;max-width:78cqw}
+#c7 .cita small{display:block;font:500 3.3cqw/1.2 WT;margin-top:1.8cqw;opacity:.75}
+/* 8 géneros */
+#c8 .d1{width:42cqw;height:42cqw;top:8cqw;right:-13cqw;background:var(--verde)}
+/* 9 horario */
+#c9 .d1{width:70cqw;height:70cqw;top:-22cqw;right:-26cqw;background:var(--naranja)}
+#c9 .hs{height:23cqw;gap:1cqw;--res:6cqw}
+#c9 .hs .bv em{font-size:3.4cqw} #c9 .hs .bv i{border-radius:.9cqw .9cqw 0 0}
+#c9 .hs .pico{--col:var(--azul);color:var(--azul)}
+#c9 .ds{height:25cqw;--res:11.4cqw;gap:2cqw}
+#c9 .ds .pico{--col:var(--azul);color:var(--azul)}
+#c9 .sep{height:.5cqw;background:#111}
+/* 10 palabras */
+#c10 .d1{width:130cqw;height:130cqw;top:-52cqw;right:-60cqw;--an:rgba(17,17,17,.12)}
+#c10 .nube{display:flex;flex-wrap:wrap;gap:2.2cqw;align-items:center}
+#c10 .pal{background:#111;color:var(--lila);border-radius:3cqw;padding:1.5cqw 3cqw 1.9cqw;font:800 var(--s)/1 WE;display:flex;align-items:baseline;gap:1.6cqw;transform:rotate(var(--r,0deg));white-space:nowrap}
+#c10 .pal small{font:800 max(3.2cqw,.4em)/1 WT;color:var(--crema)}
+#c10 .pal.g{background:var(--amarillo);color:#111} #c10 .pal.g small{color:#111}
+#c10 .pal.v{background:var(--verde);color:#111} #c10 .pal.v small{color:#111}
+#c10 .pal.r{background:var(--rosa);color:#111} #c10 .pal.r small{color:#111}
+#c10 .lado{font:800 3.8cqw/1.2 WT;flex:1;min-width:0}
+/* 11 herramientas */
+#c11 .d1{width:60cqw;height:60cqw;top:-20cqw;right:-22cqw;background:var(--verde)}
+#c11{--riel:rgba(243,235,221,.16)}
+#c11 .bh{--col:var(--verde)} #c11 .bh .et b{color:var(--verde)}
+/* 12 en repetición */
+#c12 .vinilo{position:relative;width:60cqw;height:60cqw;align-self:center;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 1.1cqw,#262626 1.1cqw 1.4cqw);box-shadow:0 2cqw 6cqw rgba(0,0,0,.28)}
+#c12 .vinilo::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.2) 12%,transparent 18% 55%,rgba(255,255,255,.16) 62%,transparent 68%)}
+#c12 .etq{position:absolute;inset:31%;border-radius:50%;background:var(--naranja);display:grid;place-items:center;text-align:center;font:800 3.2cqw/1.05 WE;color:#111;text-transform:uppercase}
+#c12 .etq::after{content:"";position:absolute;width:2.4cqw;height:2.4cqw;border-radius:50%;background:var(--crema);top:50%;left:50%;margin:-1.2cqw}
+#c12 .etq span{transform:translateY(-4.2cqw)}
+#c12 .x307{position:absolute;right:1cqw;bottom:1cqw;background:var(--verde);color:#111;font:800 9cqw/1 WE;padding:1.6cqw 3.4cqw 2cqw;border-radius:10cqw;transform:rotate(-8deg);z-index:2}
+#c12 .disco{position:relative;align-self:center;width:72cqw;display:flex;justify-content:center}
+/* 13 versiones */
+#c13 .d1{width:140cqw;height:140cqw;bottom:-70cqw;left:-60cqw;--an:rgba(17,17,17,.13)}
+#c13 .d2{width:34cqw;height:34cqw;top:9cqw;right:-9cqw;background:var(--crema)}
+#c13 .tile b{color:var(--terra)} #c13 .tile.inv{--tb:var(--crema);--tf:#111} #c13 .tile.inv b{color:#111}
+/* 14 memoria */
+#c14 .d1{width:48cqw;height:48cqw;top:6cqw;right:-15cqw;background:var(--amarillo)}
+#c14 .am{color:var(--amarillo)}
+#c14 .notas{display:flex;flex-wrap:wrap;gap:2cqw;padding-bottom:1.8cqw}
+#c14 .n{font:800 3.7cqw/1.1 WT;padding:2.1cqw 3.1cqw;border-radius:2.4cqw;color:#111;transform:rotate(var(--r,0deg))}
+/* 15 hitos */
+#c15 .hitos{display:flex;flex-direction:column;gap:2.5cqw;flex:1;justify-content:space-between;padding-top:5cqw;max-height:150cqw}
+#c15 .hito{display:grid;grid-template-columns:17cqw 1fr;gap:3.2cqw;align-items:center;min-height:10cqw}
+#c15 .f{font:800 5cqw/1 WE;background:var(--col);color:#111;padding:1.7cqw 0 2cqw;text-align:center;border-radius:1.8cqw;text-transform:uppercase}
+#c15 .t{font:800 4cqw/1.22 WT}
+/* 16 perfil */
+#c16 .d1{width:170cqw;height:170cqw;top:-10cqw;left:-42cqw;--an:rgba(17,17,17,.1)}
+#c16 .ins{position:relative;width:70cqw;height:70cqw;align-self:center;display:grid;place-items:center}
+#c16 .ins .burst{position:absolute;inset:0;background:#111}
+#c16 .ins .tx{position:relative;width:42cqw;color:var(--verde);text-align:center;display:flex;flex-direction:column;gap:1cqw}
+#c16 .ins .tx small{font:800 3.2cqw/1 WT;letter-spacing:.14em;text-transform:uppercase;color:var(--crema)}
+/* 17 resumen */
+#c17 .cab2{display:flex;align-items:flex-end;justify-content:space-between;gap:3cqw}
+#c17 .cab2 .k{font-size:9cqw;line-height:.9}
+#c17 .cab2 .a26{font:800 19cqw/.78 WE;color:var(--verde)}
+#c17 .cols{display:grid;grid-template-columns:1.22fr 1fr;gap:4cqw}
+#c17 h4{font:800 3.1cqw/1 WT;letter-spacing:.1em;text-transform:uppercase;opacity:.65;margin-bottom:2.2cqw}
+#c17 .cols li{font:800 4.1cqw/1.1 WT;display:flex;gap:1.8cqw;margin-bottom:1.5cqw;white-space:nowrap}
+#c17 .cols li i{font-style:normal;opacity:.55;width:2.6cqw}
+#c17 .tile{--tf:#111;padding:3cqw 3.4cqw;gap:.8cqw}
+#c17 .tile span{font:800 3.1cqw/1.1 WT;letter-spacing:.06em;text-transform:uppercase}
+#c17 .tile b{font-size:15cqw}
+#c17 .r3{grid-template-columns:1fr 1fr 1fr}
+#c17 .r3 .tile b{font-size:9.4cqw}
+#c17 .bots{display:flex;gap:2.4cqw}
+#c17 .bots button{flex:1;font:800 3.8cqw/1 WT;padding:3.6cqw 2cqw;border-radius:10cqw;border:.5cqw solid var(--crema)}
+#c17 .bots .pri{background:var(--verde);border-color:var(--verde);color:#111}
+
+/* letra chica */
+#notas{position:absolute;inset:0;z-index:9;background:rgba(14,14,14,.97);color:var(--crema);padding:14cqw 8cqw 10cqw;overflow:auto;display:none}
+#notas.ver{display:block}
+#notas h3{font:800 12cqw/.9 WE;text-transform:uppercase;margin-bottom:5cqw;color:var(--verde)}
+#notas li{font:500 3.9cqw/1.38 WT;padding:2.6cqw 0;border-top:.3cqw solid rgba(243,235,221,.2)}
+#notas li b{font-weight:800}
+#cerrar{position:absolute;top:5cqw;right:5cqw;width:10cqw;height:10cqw;border-radius:50%;border:.5cqw solid var(--crema);font:800 4.4cqw/1 WT}
+
+.sinanim *,.sinanim *::before,.sinanim *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.gira,#c1 .toca{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="escena">
+  <div id="halo"></div>
+  <button class="fl" id="fl-ant" aria-label="Tarjeta anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="fl" id="fl-sig" aria-label="Tarjeta siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+
+  <main id="marco" data-ui="oscuro" aria-roledescription="carrusel" aria-label="Claude Wrapped 2026">
+    <div id="barras" aria-hidden="true"></div>
+    <div id="cab"><span><i class="burst" data-p="8" data-r=".42"></i>Claude Wrapped · 2026</span><button id="info" aria-label="Letra chica: de dónde salen los datos">i</button></div>
+
+    <!-- 1 -->
+    <section class="c" id="c1" data-ui="oscuro" data-t="Intro" style="--bg:#111;--fg:#F3EBDD">
+      <div class="deco"><i class="burst b1 gira" data-p="18" data-r=".74"></i><i class="burst b2 gira r" data-p="8" data-r=".45"></i></div>
+      <div class="in">
+        <div class="grow"></div>
+        <p class="k a">Renato, este fue tu</p>
+        <h1 class="h1 a">
+          <span class="l"><span class="fit">CLAUDE</span></span>
+          <span class="l"><span class="fit" style="color:var(--verde)">WRAPPED</span></span>
+          <span class="l"><span class="fit we" data-max="52">2026</span></span>
+        </h1>
+        <p class="p a">Todo lo que hicimos juntos este año, contado en 17 tarjetas.</p>
+        <p class="toca a"><i></i>Toca para seguir</p>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="c" id="c2" data-ui="claro" data-t="La primera palabra" style="--bg:#1ED760;--fg:#111">
+      <div class="deco"><i class="anillos an"></i></div>
+      <div class="in">
+        <p class="k a">30 de marzo · 12:25</p>
+        <h2 class="h a">Todo empezó con una palabra.</h2>
+        <div class="grow"></div>
+        <div class="globo a"><span class="l"><span class="fit">hola</span></span></div>
+        <p class="p a">Es el primer mensaje tuyo que quedó registrado en esta PC. Después vinieron unos cuantos más.</p>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="c" id="c3" data-ui="oscuro" data-t="Tus mensajes" style="--bg:#2B3BFF;--fg:#fff">
+      <div class="deco"><i class="burst d1 gira" data-p="12" data-r=".6"></i><i class="anillos d2"></i></div>
+      <div class="in">
+        <p class="k a" style="max-width:62cqw">Desde entonces me escribiste</p>
+        <div class="grow"></div>
+        <div class="l a"><span class="fit am" data-n="1464">1 464</span></div>
+        <h2 class="h a">veces.</h2>
+        <div class="chips a"><span class="chip lleno">74 días activos</span><span class="chip">245 170 caracteres</span><span class="chip">racha: 5 días seguidos</span></div>
+        <p class="p a">Tu mensaje típico mide <b>95 caracteres</b>: vas al grano. El más largo tuvo 9 653.</p>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="c" id="c4" data-ui="claro" data-t="Tus proyectos más sonados" style="--bg:#F3EBDD;--fg:#111">
+      <div class="deco"><i class="burst d1 gira" data-p="14" data-r=".7"></i></div>
+      <div class="in">
+        <p class="k a" style="max-width:60cqw">Tus proyectos más sonados</p>
+        <div class="grow"></div>
+        <ol class="top">
+          <li class="uno a"><span class="pos">1</span><span><span class="nom">Web<br>actuaria.com</span><span class="val">3 736 menciones</span></span></li>
+          <li class="fila a"><span class="pos">2</span><span class="nom">Video y motion</span><span class="val">1 521</span></li>
+          <li class="fila a"><span class="pos">3</span><span class="nom">Blog e IESS</span><span class="val">970</span></li>
+          <li class="fila a"><span class="pos">4</span><span class="nom">Design system</span><span class="val">938</span></li>
+          <li class="fila a"><span class="pos">5</span><span class="nom">Medición: GTM, GA4, Clarity</span><span class="val">766</span></li>
+        </ol>
+        <p class="nota a">Menciones en mi bitácora de trabajo. Detrás vinieron el modo oscuro (757), la revista El Faro (662) y el SEO (527).</p>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="c" id="c5" data-ui="claro" data-t="Tu n.º 1: actuaria.com" style="--bg:#FF5A1F;--fg:#111">
+      <div class="deco"><i class="anillos d1"></i></div>
+      <div class="in">
+        <p class="k a">Tu n.º 1 del año</p>
+        <div class="grow"></div>
+        <div class="a"><span class="l"><span class="fit">ACTUARIA</span></span><span class="l"><span class="fit" data-max="21" style="color:var(--crema)">.COM</span></span></div>
+        <p class="p a">De WordPress a Webflow. Salió a producción <b>la noche del 1 de octubre</b>.</p>
+        <div class="rej a">
+          <div class="tile"><b>620/620</b><span>URLs respondiendo bien en la revisión del 4 de noviembre</span></div>
+          <div class="tile"><b>372</b><span>redirecciones para no perder ni una visita</span></div>
+          <div class="tile"><b>ES + EN</b><span>bilingüe desde el 12 de octubre</span></div>
+          <div class="tile"><b>12</b><span>calculadoras en línea desde el 23 de octubre</span></div>
+        </div>
+        <p class="p a">Y desde el 12 de noviembre, con modo oscuro.</p>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="c" id="c6" data-ui="oscuro" data-t="Mes a mes" style="--bg:#111;--fg:#F3EBDD">
+      <div class="in">
+        <p class="k a">Tu año, mes a mes</p>
+        <p class="nota a">Mensajes que me escribiste cada mes</p>
+        <div class="grow"></div>
+        <div class="bvs a" id="g-meses"></div>
+        <p class="p a"><b class="verde">Abril</b> fue tu mes más conversado: 380 mensajes. <b class="rosa">Noviembre</b> casi lo alcanza, y fue el más intenso para mí: 3 242 anotaciones en la bitácora.</p>
+        <p class="nota a">Julio y agosto no dejaron registro en esta PC. Diciembre va hasta el día 3.</p>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="c" id="c7" data-ui="oscuro" data-t="El día más largo" style="--bg:#4A1FCF;--fg:#F3EBDD">
+      <div class="deco"><i class="luna"></i><i class="burst e e1" data-p="4" data-r=".3"></i><i class="burst e e2" data-p="4" data-r=".3"></i><i class="burst e e3" data-p="4" data-r=".3"></i></div>
+      <div class="in">
+        <p class="k a">El día más largo</p>
+        <div class="grow"></div>
+        <div class="l a" style="width:72%"><span class="fit am">1 OCT</span></div>
+        <div class="horas a"><span>08:21</span><i></i><span>02:12</span></div>
+        <p class="p a"><b>17,9 horas</b> entre la primera y la última anotación, y 964 anotaciones en el camino. Esa noche salió la nueva actuaria.com.</p>
+        <div class="cita a">«hagamos una pausa por ahora, luego retomamos»<small>Tú, a las 02:11 de la madrugada</small></div>
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section class="c" id="c8" data-ui="claro" data-t="Tus géneros" style="--bg:#FF4FA8;--fg:#111">
+      <div class="deco"><i class="burst d1 gira" data-p="10" data-r=".55"></i></div>
+      <div class="in">
+        <p class="k a">Tus géneros</p>
+        <h2 class="h a" style="max-width:70cqw">Primero entender, después tocar.</h2>
+        <div class="grow"></div>
+        <div class="bhs" id="g-generos"></div>
+        <p class="nota a">Así se reparten las más de 8 500 anotaciones de mi bitácora: casi la mitad fue investigar antes de cambiar algo.</p>
+      </div>
+    </section>
+
+    <!-- 9 -->
+    <section class="c" id="c9" data-ui="claro" data-t="Tu hora pico" style="--bg:#FFE033;--fg:#111">
+      <div class="deco"><i class="burst d1 gira" data-p="20" data-r=".8"></i></div>
+      <div class="in">
+        <p class="k a">Tu hora pico</p>
+        <div class="grow"></div>
+        <div class="l a" style="width:76%"><span class="fit">11:00</span></div>
+        <div class="bvs hs a" id="g-horas"></div>
+        <p class="p a">Eres de mañana: el <b>54 %</b> de tus mensajes llegó antes de la 1 p. m.</p>
+        <div class="sep a"></div>
+        <div class="bvs ds a" id="g-dias"></div>
+        <p class="p a"><b>Martes</b>, tu día fuerte. Sábados: 4 mensajes en todo el año. Domingos: ninguno.</p>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="c" id="c10" data-ui="claro" data-t="Tu vocabulario" style="--bg:#B9A2FF;--fg:#111">
+      <div class="deco"><i class="anillos d1"></i></div>
+      <div class="in">
+        <p class="k a">Tu vocabulario</p>
+        <div class="grow"></div>
+        <div class="nube">
+          <span class="pal g pop" style="--s:25cqw;--r:-3deg">ok<small>178</small></span>
+          <span class="lado a">Tu palabra n.º 1. En 129 mensajes fue lo primero que escribiste.</span>
+          <span class="pal pop" style="--s:11cqw;--r:1.5deg">quiero<small>139</small></span>
+          <span class="pal v pop" style="--s:10.5cqw;--r:-1.5deg">revisa<small>125</small></span>
+          <span class="pal r pop" style="--s:10cqw;--r:-1deg">ahora…<small>118</small></span>
+          <span class="pal pop" style="--s:9.5cqw;--r:2deg">puedes<small>105</small></span>
+          <span class="pal pop" style="--s:9cqw;--r:-2deg">agrega<small>92</small></span>
+          <span class="pal v pop" style="--s:8.6cqw;--r:1deg">genera<small>83</small></span>
+          <span class="pal g pop" style="--s:7.8cqw;--r:-1deg">perfecto<small>57</small></span>
+          <span class="pal pop" style="--s:7cqw;--r:1.5deg">publica<small>29</small></span>
+          <span class="pal r pop" style="--s:6.2cqw;--r:-2deg">gracias<small>13</small></span>
+        </div>
+        <p class="p a">Y once veces me preguntaste, tal cual: <b>«status en %?»</b></p>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="c" id="c11" data-ui="oscuro" data-t="Mis instrumentos" style="--bg:#0A3D2A;--fg:#F3EBDD">
+      <div class="deco"><i class="burst d1 gira" data-p="16" data-r=".72"></i></div>
+      <div class="in">
+        <p class="k a">Mis instrumentos</p>
+        <h2 class="h a" style="max-width:66cqw">Lo que más toqué para ti.</h2>
+        <div class="grow"></div>
+        <div class="bhs" id="g-herr"></div>
+        <p class="nota a">Más de 14 500 acciones desde el 29 de septiembre. De antes de esa fecha no quedó la cuenta.</p>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="c" id="c12" data-ui="claro" data-t="En repetición" style="--bg:#F3EBDD;--fg:#111">
+      <div class="in">
+        <p class="k a">En repetición</p>
+        <div class="grow"></div>
+        <div class="disco a"><div class="vinilo gira" style="animation-duration:9s"><div class="etq"><span>ActuaFast<br>Procesos</span></div></div><span class="x307">×307</span></div>
+        <div class="l a"><span class="fit">proceso.html</span></div>
+        <p class="p a">Tu archivo del año, del sitio de procesos de ActuaFast: pasé por él <b>307 veces</b>. El segundo, el index del tablero de actuaria+, llegó a 184.</p>
+        <p class="nota a">En total, 3 016 archivos distintos. Los más comunes: .html, .mjs y .md.</p>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="c" id="c13" data-ui="claro" data-t="Las versiones del año" style="--bg:#D97757;--fg:#111">
+      <div class="deco"><i class="anillos d1"></i><i class="burst d2 gira" data-p="12" data-r=".62"></i></div>
+      <div class="in">
+        <p class="k a">Las versiones del año</p>
+        <h2 class="h a" style="max-width:68cqw">Nada salió a la primera.</h2>
+        <div class="grow"></div>
+        <div class="rej a">
+          <div class="tile"><b>v22</b><span>Brandbook de octubre, 42 páginas</span></div>
+          <div class="tile inv"><b>v11</b><span>Contenedor de GTM</span></div>
+          <div class="tile inv"><b>v7</b><span>Video «Rumbo a buen puerto»</span></div>
+          <div class="tile"><b>N.º 4</b><span>Revista El Faro Actuarial</span></div>
+          <div class="tile"><b>v1.21</b><span>Acta de entrega de la web, al 5 de noviembre</span></div>
+          <div class="tile inv"><b>20</b><span>sitios publicados en GitHub Pages</span></div>
+        </div>
+        <p class="p a">Iterar también es un género. Y fue de los tuyos.</p>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="c" id="c14" data-ui="oscuro" data-t="Lo que aprendí de ti" style="--bg:#2B3BFF;--fg:#fff">
+      <div class="deco"><i class="burst d1 gira" data-p="9" data-r=".5"></i></div>
+      <div class="in">
+        <p class="k a" style="max-width:56cqw">Lo que aprendí de ti</p>
+        <div class="grow"></div>
+        <div class="l a" style="width:50%"><span class="fit am" data-n="127">127</span></div>
+        <h2 class="h a">notas de memoria.</h2>
+        <p class="p a">Más <b>18 lecciones generales</b>: cada una es un error mío que quedó anotado para no repetirlo.</p>
+        <div class="notas">
+          <span class="n pop" style="background:var(--amarillo);--r:-2deg">«Todo en español»</span>
+          <span class="n pop" style="background:var(--verde);--r:1.5deg">«Publica solo con mi OK»</span>
+          <span class="n pop" style="background:var(--rosa);--r:1deg">«Mostrar en vez de describir»</span>
+          <span class="n pop" style="background:var(--crema);--r:-1.5deg">«Medidas finales, siempre»</span>
+          <span class="n pop" style="background:var(--lila);--r:2deg">«Verifica antes de decir que está hecho»</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="c" id="c15" data-ui="oscuro" data-t="Grandes éxitos" style="--bg:#111;--fg:#F3EBDD">
+      <div class="in">
+        <p class="k a">Grandes éxitos de 2026</p>
+        <div class="hitos">
+          <div class="hito a" style="--col:var(--verde)"><span class="f">30 mar</span><span class="t">El primer «hola»</span></div>
+          <div class="hito a" style="--col:var(--lila)"><span class="f">Mayo</span><span class="t">Informe de UX de ActuaFast con datos de Clarity</span></div>
+          <div class="hito a" style="--col:var(--naranja)"><span class="f">1 oct</span><span class="t">La nueva actuaria.com sale a producción en Webflow</span></div>
+          <div class="hito a" style="--col:var(--amarillo)"><span class="f">12 oct</span><span class="t">El sitio ya habla inglés</span></div>
+          <div class="hito a" style="--col:var(--rosa)"><span class="f">23 oct</span><span class="t">12 calculadoras en línea</span></div>
+          <div class="hito a" style="--col:var(--crema)"><span class="f">12 nov</span><span class="t">Modo oscuro en producción</span></div>
+          <div class="hito a" style="--col:var(--terra)"><span class="f">30 nov</span><span class="t">El Faro Actuarial N.º 4</span></div>
+          <div class="hito a" style="--col:var(--verde)"><span class="f">3 dic</span><span class="t">Video «Rumbo a buen puerto» y la bolsa de los 40 años</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16 -->
+    <section class="c" id="c16" data-ui="claro" data-t="Tu perfil" style="--bg:#1ED760;--fg:#111">
+      <div class="deco"><i class="anillos d1"></i></div>
+      <div class="in">
+        <p class="k a">Tu perfil de este año</p>
+        <div class="grow"></div>
+        <div class="ins a"><i class="burst gira" data-p="22" data-r=".86"></i><div class="tx"><small>Eres</small><span class="l"><span class="fit we" data-max="15">EL</span></span><span class="l"><span class="fit we">CAPITÁN</span></span></div></div>
+        <p class="p a">Marcas el rumbo en 95 caracteres, preguntas <b>«status en %?»</b> y no sueltas el timón hasta leer «publicado».</p>
+        <div class="chips a"><span class="chip lleno">De mañana</span><span class="chip lleno">De martes</span><span class="chip">Directo</span><span class="chip">Iterador</span></div>
+      </div>
+    </section>
+
+    <!-- 17 -->
+    <section class="c" id="c17" data-ui="oscuro" data-t="Tu resumen" style="--bg:#111;--fg:#F3EBDD">
+      <div class="in">
+        <div class="cab2 a"><p class="k">Claude<br>Wrapped</p><span class="a26">2026</span></div>
+        <div class="grow"></div>
+        <div class="cols a">
+          <div><h4>Top proyectos</h4><ol><li><i>1</i>Web actuaria.com</li><li><i>2</i>Video y motion</li><li><i>3</i>Blog e IESS</li><li><i>4</i>Design system</li><li><i>5</i>Medición</li></ol></div>
+          <div><h4>Top palabras</h4><ol><li><i>1</i>ok</li><li><i>2</i>quiero</li><li><i>3</i>revisa</li><li><i>4</i>ahora</li><li><i>5</i>puedes</li></ol></div>
+        </div>
+        <div class="rej a">
+          <div class="tile" style="--tb:var(--verde)"><span>Mensajes</span><b>1 464</b></div>
+          <div class="tile" style="--tb:var(--rosa)"><span>Días activos</span><b>74</b></div>
+        </div>
+        <div class="rej r3 a">
+          <div class="tile" style="--tb:var(--lila)"><span>Día más largo</span><b>17,9 h</b></div>
+          <div class="tile" style="--tb:var(--amarillo)"><span>Archivos</span><b>3 016</b></div>
+          <div class="tile" style="--tb:var(--naranja)"><span>Hora pico</span><b>11:00</b></div>
+        </div>
+        <div class="grow"></div>
+        <div class="bots a"><button class="pri" id="otra">Ver de nuevo</button><button id="chica">Letra chica</button></div>
+      </div>
+    </section>
+
+    <footer id="rep">
+      <div id="tapa"><i class="burst" data-p="8" data-r=".42"></i></div>
+      <div id="pista"><small>Pista <span id="pn">01</span> de <span id="ptot">17</span></small><strong id="pt">Intro</strong></div>
+      <div id="ctl">
+        <button id="ant" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M6 5h2.4v14H6zM20 5.6v12.8a.8.8 0 0 1-1.24.67L9.4 12.67a.8.8 0 0 1 0-1.34l9.36-6.4A.8.8 0 0 1 20 5.6z"/></svg></button>
+        <button id="pp" aria-label="Pausar o reanudar"><svg class="ic-pausa" viewBox="0 0 24 24"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg><svg class="ic-play" viewBox="0 0 24 24"><path d="M7 4.6v14.8a.8.8 0 0 0 1.22.68l12-7.4a.8.8 0 0 0 0-1.36l-12-7.4A.8.8 0 0 0 7 4.6z"/></svg></button>
+        <button id="sig" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M15.6 5H18v14h-2.4zM4 5.6v12.8a.8.8 0 0 0 1.24.67l9.36-6.4a.8.8 0 0 0 0-1.34l-9.36-6.4A.8.8 0 0 0 4 5.6z"/></svg></button>
+      </div>
+    </footer>
+
+    <div id="notas" role="dialog" aria-label="Letra chica">
+      <button id="cerrar" aria-label="Cerrar">×</button>
+      <h3>Letra chica</h3>
+      <ul>
+        <li>Todo sale de lo que quedó <b>registrado en esta PC</b>: mi bitácora de trabajo (desde el 4 de mayo), el historial de tus mensajes en Claude Code (desde el 30 de marzo) y las notas de memoria de cada proyecto.</li>
+        <li>Son <b>mínimos</b>. Julio y agosto no dejaron registro, y lo que trabajamos en la Mac no está contado.</li>
+        <li>Las herramientas se cuentan solo desde el 29 de septiembre.</li>
+        <li>«Menciones» son las anotaciones de la bitácora que nombran ese tema; una misma anotación puede contar para varios.</li>
+        <li>Corte de datos: 3 de diciembre de 2026.</li>
+        <li>Es un homenaje al formato de los resúmenes de fin de año. No es un producto de Spotify ni tiene relación con Spotify.</li>
+      </ul>
+    </div>
+  </main>
+</div>
+
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const Q=new URLSearchParams(location.search), errores=[];
+addEventListener('error',e=>errores.push(String(e.message)));
+const marco=$('#marco'), cs=$$('.c'), N=cs.length, DUR=8500;
+const FIN=Q.has('fin')||Q.has('prueba');
+if(FIN) document.documentElement.classList.add('sinanim');
+const dos=n=>String(n).padStart(2,'0');
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+
+/* ---- estrellas ---- */
+$$('.burst').forEach(el=>{
+  const p=+el.dataset.p||12, r=+el.dataset.r||.7, pts=[];
+  for(let k=0;k<p*2;k++){const a=Math.PI*k/p, R=k%2?r*50:50; pts.push((50+R*Math.sin(a)).toFixed(2)+'% '+(50-R*Math.cos(a)).toFixed(2)+'%');}
+  el.style.clipPath='polygon('+pts.join(',')+')';
+});
+
+/* ---- gráficos ---- */
+function verticales(id,datos,o={}){
+  const max=Math.max(...datos.map(d=>d[1]||0));
+  $(id).innerHTML=datos.map((d,j)=>{
+    const [et,v,cl='']=d, vacio=v==null;
+    return `<div class="bv ${cl} ${vacio?'vacio':''}" style="--j:${j}">${o.valores?`<span class="v">${vacio?'':fmt(v)}</span>`:''}<i style="--f:${vacio?0:(v/max).toFixed(4)}"></i><em>${et}</em></div>`;
+  }).join('');
+}
+function horizontales(id,datos,sufijo=''){
+  const max=Math.max(...datos.map(d=>d[1]));
+  $(id).innerHTML=datos.map((d,j)=>`<div class="bh a" style="--j:${j}"><div class="et"><span>${d[0]}${d[2]?` <small>${d[2]}</small>`:''}</span><b>${fmt(d[1])}${sufijo}</b></div><div class="riel"><i style="--f:${(d[1]/max).toFixed(4)}"></i></div></div>`).join('');
+}
+verticales('#g-meses',[['MAR',26],['ABR',380,'top1'],['MAY',241],['JUN',115],['JUL',null],['AGO',null],['SEP',54],['OCT',225],['NOV',374,'top2'],['DIC',49]],{valores:true});
+const H={7:1,8:80,9:158,10:185,11:222,12:144,13:78,14:112,15:137,16:194,17:94,18:8,19:16,20:7,21:4,22:12,23:3};
+verticales('#g-horas',Object.keys(H).map(h=>[(h%3==2)?h+'h':'',H[h],h==11?'pico':'']));
+verticales('#g-dias',[['LUN',323],['MAR',400,'pico'],['MIÉ',338],['JUE',255],['VIE',144],['SÁB',4],['DOM',0]],{valores:true});
+horizontales('#g-generos',[['Descubrir',45],['Construir',26],['Cambiar',18],['Arreglar',8],['Decidir',2],['Refactorizar',1]],' %');
+horizontales('#g-herr',[['Bash',6163,'la terminal'],['Webflow',2140,'el sitio'],['Read',1798,'leer archivos'],['Edit',1498,'editarlos'],['Write',1339,'escribirlos']]);
+cs.forEach(s=>$$('.a,.pop',s).forEach((el,k)=>el.style.setProperty('--i',k)));
+
+/* ---- texto a todo el ancho ---- */
+function ajustar(){
+  const W=marco.clientWidth;
+  $$('.fit').forEach(el=>{
+    el.style.fontSize='100px';
+    const w=el.offsetWidth, cont=el.parentElement.clientWidth;
+    let f=100*cont/w; const max=parseFloat(el.dataset.max);
+    if(max) f=Math.min(f,max*W/100);
+    el.style.fontSize=f.toFixed(2)+'px';
+  });
+}
+
+/* ---- navegación ---- */
+const barras=$('#barras'); barras.innerHTML='<i><b></b></i>'.repeat(N);
+const bs=$$('b',barras); $('#ptot').textContent=dos(N);
+let i=-1, t=0, pausa=Q.has('pausa')||Q.has('prueba'), sosten=false, supr=false, ult=performance.now();
+function contar(s){
+  $$('[data-n]',s).forEach(el=>{
+    const n=+el.dataset.n; if(FIN){el.textContent=fmt(n);return;}
+    const t0=performance.now();
+    (function paso(a){const k=Math.min(1,Math.max(0,(a-t0-250)/1100)), e=1-Math.pow(1-k,3); el.textContent=fmt(Math.round(n*e)); if(k<1) requestAnimationFrame(paso);})(t0);
+  });
+}
+function ir(n){
+  n=Math.max(0,Math.min(N-1,n)); if(n===i) return;
+  if(i>=0) cs[i].classList.remove('on');
+  i=n; t=0; const s=cs[i]; s.classList.add('on');
+  marco.dataset.ui=s.dataset.ui;
+  const st=getComputedStyle(s);
+  document.documentElement.style.setProperty('--bgact',st.getPropertyValue('--bg').trim());
+  document.documentElement.style.setProperty('--fgact',st.getPropertyValue('--fg').trim());
+  bs.forEach((b,j)=>b.style.width=j<i?'100%':'0');
+  $('#pn').textContent=dos(i+1); $('#pt').textContent=s.dataset.t;
+  contar(s);
+}
+function pausar(v){pausa=v; marco.classList.toggle('pausado',pausa&&!Q.has('foto'));}
+function tic(a){
+  const dt=Math.min(100,a-ult); ult=a;
+  if(!pausa&&!sosten&&!$('#notas').classList.contains('ver')&&!document.hidden){
+    t+=dt; if(t>=DUR){ if(i<N-1) ir(i+1); else t=DUR; }
+  }
+  if(i>=0) bs[i].style.width=Math.min(100,t/DUR*100)+'%';
+  requestAnimationFrame(tic);
+}
+marco.addEventListener('click',e=>{
+  if(e.target.closest('button,#notas,#rep')) return;
+  if(supr){supr=false;return;}
+  const r=marco.getBoundingClientRect();
+  ir((e.clientX-r.left)<r.width*.3?i-1:i+1);
+});
+let tm=0;
+marco.addEventListener('pointerdown',e=>{ if(e.target.closest('button,#notas,#rep')) return; tm=setTimeout(()=>{sosten=true;},230); });
+const soltar=()=>{clearTimeout(tm); if(sosten){sosten=false;supr=true;setTimeout(()=>supr=false,60);}};
+['pointerup','pointercancel','pointerleave'].forEach(ev=>marco.addEventListener(ev,soltar));
+$('#ant').onclick=$('#fl-ant').onclick=()=>ir(i-1);
+$('#sig').onclick=$('#fl-sig').onclick=()=>ir(i+1);
+$('#pp').onclick=()=>pausar(!pausa);
+$('#otra').onclick=()=>{pausar(false);ir(0);};
+const notas=v=>$('#notas').classList.toggle('ver',v);
+$('#info').onclick=$('#chica').onclick=()=>notas(true);
+$('#cerrar').onclick=()=>notas(false);
+addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight') ir(i+1); else if(e.key==='ArrowLeft') ir(i-1);
+  else if(e.key===' '){e.preventDefault();pausar(!pausa);} else if(e.key==='Escape') notas(false);
+});
+addEventListener('resize',ajustar);
+
+/* ---- arranque ---- */
+function prueba(){
+  const sal={vp:innerWidth+'x'+innerHeight,marco:marco.clientWidth+'x'+marco.clientHeight,errores,fallas:[]};
+  cs.forEach(s=>{
+    const c=$('.in',s), dy=c.scrollHeight-c.clientHeight, dx=c.scrollWidth-c.clientWidth;
+    if(dy>1||dx>1) sal.fallas.push(s.id+' desborde y='+dy+' x='+dx);
+    const R=c.getBoundingClientRect();
+    $$('.in *',s).forEach(el=>{const r=el.getBoundingClientRect(); const tol=R.width*.02; if(r.width&&(r.right>R.right+tol||r.left<R.left-tol||r.bottom>R.bottom+tol)) sal.fallas.push(s.id+' fuera: '+(el.className||el.tagName)+' '+Math.round(r.right-R.right)+','+Math.round(r.bottom-R.bottom));});
+    $$('.fit',s).forEach(el=>{if(el.offsetWidth>el.parentElement.clientWidth+1) sal.fallas.push(s.id+' fit ancho');});
+  });
+  sal.fuentes=['WA','WE','WT'].map(f=>f+':'+document.fonts.check('900 20px '+f)).join(' ');
+  const pre=document.createElement('pre'); pre.id='res'; pre.textContent=JSON.stringify(sal); document.body.appendChild(pre); if(parent!==window) parent.postMessage(pre.textContent,'*');
+}
+pausar(pausa);
+document.fonts.ready.then(()=>{
+  ajustar();
+  ir(Math.max(0,Math.min(N-1,(parseInt(Q.get('c'))||1)-1)));
+  requestAnimationFrame(tic);
+  if(Q.has('prueba')) setTimeout(prueba,60);
+});
+})();
+</script>
+</body>
+</html>
