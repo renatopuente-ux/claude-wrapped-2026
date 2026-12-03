@@ -571,7 +571,7 @@ function horizontales(id,datos,sufijo=''){
 verticales('#g-meses',[['MAR',26],['ABR',380,'top1'],['MAY',241],['JUN',115],['JUL',134],['AGO',201],['SEP',198],['OCT',225],['NOV',374,'top2'],['DIC',49]],{valores:true});
 const H={7:1,8:80,9:158,10:185,11:222,12:144,13:78,14:112,15:137,16:194,17:94,18:8,19:16,20:7,21:4,22:12,23:3};
 verticales('#g-horas',Object.keys(H).map(h=>[(h%3==2)?h+'h':'',H[h],h==11?'pico':'']));
-verticales('#g-dias',[['LUN',323],['MAR',400,'pico'],['MIÉ',338],['JUE',276],['VIE',256],['SÁB',4],['DOM',0]],{valores:true});
+verticales('#g-dias',[['LUN',323],['MAR',400,'pico'],['MIÉ',338],['JUE',311],['VIE',287],['SÁB',4],['DOM',0]],{valores:true});
 horizontales('#g-generos',[['Descubrir',45],['Construir',26],['Cambiar',18],['Arreglar',8],['Decidir',2],['Refactorizar',1]],' %');
 horizontales('#g-herr',[['Bash',6163,'la terminal'],['Webflow',2140,'el sitio'],['Read',1798,'leer archivos'],['Edit',1498,'editarlos'],['Write',1339,'escribirlos']]);
 cs.forEach(s=>$$('.a,.pop',s).forEach((el,k)=>el.style.setProperty('--i',k)));
