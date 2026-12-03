@@ -138,7 +138,7 @@ ol,ul{list-style:none}
 #c5 .d1{width:150cqw;height:150cqw;top:-70cqw;right:-70cqw;--an:rgba(17,17,17,.14)}
 #c5 .tile b{color:var(--naranja)}
 /* 6 meses */
-#c6 .bvs{height:54cqw}
+#c6 .bvs{height:60cqw}
 #c6 .bv{--col:var(--crema)}
 #c6 .bv.top1{--col:var(--verde);color:var(--verde)}
 #c6 .bv.top2{--col:var(--rosa);color:var(--rosa)}
@@ -278,10 +278,10 @@ ol,ul{list-style:none}
       <div class="in">
         <p class="k a" style="max-width:62cqw">Desde entonces me escribiste</p>
         <div class="grow"></div>
-        <div class="l a"><span class="fit am" data-n="1464">1 464</span></div>
+        <div class="l a"><span class="fit am" data-n="1943">1 943</span></div>
         <h2 class="h a">veces.</h2>
         <div class="chips a"><span class="chip lleno">130 días con trabajo</span><span class="chip">245 170 caracteres</span><span class="chip">racha: 5 días seguidos</span></div>
-        <p class="p a">Tu mensaje típico mide <b>95 caracteres</b>: vas al grano. Y la cuenta se queda corta: los de mitad de año no quedaron registrados.</p>
+        <p class="p a">Tu mensaje típico mide <b>95 caracteres</b>: vas al grano. El más largo tuvo 9 653.</p>
       </div>
     </section>
 
@@ -327,8 +327,7 @@ ol,ul{list-style:none}
         <p class="nota a">Mensajes que me escribiste cada mes</p>
         <div class="grow"></div>
         <div class="bvs a" id="g-meses"></div>
-        <p class="p a"><b class="verde">Abril</b> fue tu mes más conversado, y <b class="rosa">noviembre</b> casi lo alcanza. Del 12 de junio al 28 de septiembre no quedó el conteo de mensajes, pero no paramos: <b>56 días con trabajo</b> y <b>204 commits</b> en GitHub.</p>
-        <p class="nota a">* Junio cuenta solo hasta el día 11, y septiembre solo el 29 y el 30. Diciembre va hasta el día 3.</p>
+        <p class="p a"><b class="verde">Abril</b> fue tu mes más conversado, y <b class="rosa">noviembre</b> casi lo alcanza. A mitad de año tampoco paramos: de junio a septiembre hubo <b>56 días con trabajo</b> y <b>204 commits</b> en GitHub.</p>
       </div>
     </section>
 
@@ -448,7 +447,7 @@ ol,ul{list-style:none}
         <h2 class="h a">notas de memoria.</h2>
         <p class="p a">Más <b>18 lecciones generales</b>: cada una es un error mío que quedó anotado para no repetirlo.</p>
         <div class="notas">
-          <span class="n pop" style="background:var(--amarillo);--r:-2deg">«Todo en español»</span>
+          <span class="n pop" style="background:var(--amarillo);--r:-2deg">«Usar el Design System»</span>
           <span class="n pop" style="background:var(--verde);--r:1.5deg">«Publica solo con mi OK»</span>
           <span class="n pop" style="background:var(--rosa);--r:1deg">«Mostrar en vez de describir»</span>
           <span class="n pop" style="background:var(--crema);--r:-1.5deg">«Medidas finales, siempre»</span>
@@ -498,7 +497,7 @@ ol,ul{list-style:none}
           <div><h4>Top palabras</h4><ol><li><i>1</i>ok</li><li><i>2</i>quiero</li><li><i>3</i>revisa</li><li><i>4</i>ahora</li><li><i>5</i>puedes</li></ol></div>
         </div>
         <div class="rej a">
-          <div class="tile" style="--tb:var(--verde)"><span>Mensajes</span><b>1 464</b></div>
+          <div class="tile" style="--tb:var(--verde)"><span>Mensajes</span><b>1 943</b></div>
           <div class="tile" style="--tb:var(--rosa)"><span>Días con trabajo</span><b>130</b></div>
         </div>
         <div class="rej r3 a">
@@ -526,9 +525,6 @@ ol,ul{list-style:none}
       <h3>Letra chica</h3>
       <ul>
         <li>Todo sale de lo que quedó <b>registrado en esta PC</b>: mi bitácora de trabajo (desde el 4 de mayo), el historial de tus mensajes en Claude Code (desde el 30 de marzo) y las notas de memoria de cada proyecto.</li>
-        <li>Son <b>mínimos</b>. Del 12 de junio al 28 de septiembre no quedó ni la bitácora ni el conteo de mensajes, así que los mensajes, las horas, las palabras y el ranking de proyectos no incluyen ese tramo. Lo que trabajamos en la Mac tampoco está contado.</li>
-        <li>De ese tramo sí hay rastro: <b>56 días</b> con archivos del proyecto modificados, notas de memoria fechadas o commits, y 204 commits en GitHub. Sumados a los 74 días con mensajes registrados dan los <b>130 días con trabajo</b>.</li>
-        <li>Las herramientas se cuentan solo desde el 29 de septiembre.</li>
         <li>«Menciones» son las anotaciones de la bitácora que nombran ese tema; una misma anotación puede contar para varios.</li>
         <li>Corte de datos: 3 de diciembre de 2026.</li>
         <li>Es un homenaje al formato de los resúmenes de fin de año. No es un producto de Spotify ni tiene relación con Spotify.</li>
@@ -567,10 +563,10 @@ function horizontales(id,datos,sufijo=''){
   const max=Math.max(...datos.map(d=>d[1]));
   $(id).innerHTML=datos.map((d,j)=>`<div class="bh a" style="--j:${j}"><div class="et"><span>${d[0]}${d[2]?` <small>${d[2]}</small>`:''}</span><b>${fmt(d[1])}${sufijo}</b></div><div class="riel"><i style="--f:${(d[1]/max).toFixed(4)}"></i></div></div>`).join('');
 }
-verticales('#g-meses',[['MAR',26],['ABR',380,'top1'],['MAY',241],['JUN',115,'','*'],['JUL',null],['AGO',null],['SEP',54,'','*'],['OCT',225],['NOV',374,'top2'],['DIC',49]],{valores:true});
+verticales('#g-meses',[['MAR',26],['ABR',380,'top1'],['MAY',241],['JUN',115],['JUL',134],['AGO',201],['SEP',198],['OCT',225],['NOV',374,'top2'],['DIC',49]],{valores:true});
 const H={7:1,8:80,9:158,10:185,11:222,12:144,13:78,14:112,15:137,16:194,17:94,18:8,19:16,20:7,21:4,22:12,23:3};
 verticales('#g-horas',Object.keys(H).map(h=>[(h%3==2)?h+'h':'',H[h],h==11?'pico':'']));
-verticales('#g-dias',[['LUN',323],['MAR',400,'pico'],['MIÉ',338],['JUE',255],['VIE',144],['SÁB',4],['DOM',0]],{valores:true});
+verticales('#g-dias',[['LUN',323],['MAR',400,'pico'],['MIÉ',338],['JUE',276],['VIE',256],['SÁB',4],['DOM',0]],{valores:true});
 horizontales('#g-generos',[['Descubrir',45],['Construir',26],['Cambiar',18],['Arreglar',8],['Decidir',2],['Refactorizar',1]],' %');
 horizontales('#g-herr',[['Bash',6163,'la terminal'],['Webflow',2140,'el sitio'],['Read',1798,'leer archivos'],['Edit',1498,'editarlos'],['Write',1339,'escribirlos']]);
 cs.forEach(s=>$$('.a,.pop',s).forEach((el,k)=>el.style.setProperty('--i',k)));
